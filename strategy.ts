@@ -107,48 +107,48 @@ export interface Params {
 }
 
 export const DEFAULT_PARAMS: Params = {
-  window: 40,
-  minNetSol: 1.5,
+  window: 30,
+  minNetSol: 0.5,
   minBuys: 4,
-  minBuyers: 6,
-  minPriceUp: 0.08,
-  maxPriceUp: 1.0,
-  accel: 1.2,
-  nearHigh: 0.97,
-  maxBuyerShare: 0.45,
-  minRqSol: 3,
-  maxRqSol: 45,
+  minBuyers: 9,
+  minPriceUp: 0,
+  maxPriceUp: 0.3,
+  accel: 1.8,
+  nearHigh: 0.995,
+  maxBuyerShare: 0.6,
+  minRqSol: 2,
+  maxRqSol: 40,
   minAge: 900,
-  breakoutWindow: 300,
-  breakoutNear: 0.98,
-  stakeSol: 1.2,
-  initialSol: 0.05,
-  addSol: 0.15,
-  addStep: 0.03,
-  addIfUp: 0.02,
-  addNetSol: 0.5,
+  breakoutWindow: 0,
+  breakoutNear: 0.95,
+  stakeSol: 0.8,
+  initialSol: 0.4,
+  addSol: 0.4,
+  addStep: 0.05,
+  addIfUp: 0.05,
+  addNetSol: 3,
   minBuySol: 0.01,
-  buySlipBps: 1200,
-  stopLoss: 0.15,
-  takeProfit: 0,
+  buySlipBps: 5000,
+  stopLoss: 0.05,
+  takeProfit: 0.2,
   tpPartial: 0,
   reentryDip: 0,
-  trail: 0.22,
-  trailArm: 0.08,
+  trail: 0.3,
+  trailArm: 0.2,
   fadeWindow: 12,
-  fadeNetSol: 0.8,
-  bigSellSol: 2.5,
-  maxHold: 1200,
-  holdIfUp: 0.25,
-  rideRqSol: 70,
-  cooldown: 200,
-  maxEntries: 2,
-  maxMain: 4,
-  maxExposureSol: 4,
-  targetCoins: 30,
-  targetFills: 260,
+  fadeNetSol: 0.5,
+  bigSellSol: 5,
+  maxHold: 150,
+  holdIfUp: 0.1,
+  rideRqSol: 1000,
+  cooldown: 0,
+  maxEntries: 1,
+  maxMain: 8,
+  maxExposureSol: 9,
+  targetCoins: 24,
+  targetFills: 215,
   paceSecs: 14_400,
-  probeSol: 0.02,
+  probeSol: 0.01,
   maxProbes: 2,
 };
 
@@ -183,16 +183,6 @@ interface Held {
 }
 
 export function createStrategy(p: Params = DEFAULT_PARAMS): Bot {
-  // Tuning hook: PUMP_PARAMS (JSON) overrides individual fields during local sweeps.
-  // The graded run never sets it, so the shipped defaults are what trades.
-  const envRaw = process.env.PUMP_PARAMS;
-  if (envRaw) {
-    try {
-      p = { ...p, ...(JSON.parse(envRaw) as Partial<Params>) };
-    } catch {
-      // A malformed override must never break the graded run.
-    }
-  }
   const tapes = new Map<Pubkey, Tape>();
   const held = new Map<Pubkey, Held>();
   const probes = new Map<Pubkey, boolean>();

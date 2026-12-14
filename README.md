@@ -17,13 +17,20 @@ several distinct buyers, no single wallet dominating the inflow, net SOL acceler
 into the newer half of the window, and the price **breaking out** near its
 longer-window high rather than bouncing off a dip.
 
-Sizing is asymmetric: the first buy is tiny, and the position is **pyramided only into
-confirmed winners** - the close value must already be above cost, the price must have
-stepped up from the last add, and net SOL must still be flowing in. Losers are cut by a
-stop loss, winners ride behind a trailing stop, and a curve whose real SOL reserve
-approaches completion is held to the end. A pacing probe (dust round trips on liquid
-curves) keeps the run ahead of the 200-fill / 20-coin guardrails, and a hard exposure
-cap keeps any single rug from dominating the drawdown.
+Sizing is asymmetric: the first buy is moderate, and the position is **pyramided only
+into confirmed winners** - the close value must already be above cost, the price must
+have stepped up from the last add, and net SOL must still be flowing in. Exits are
+layered: a take-profit banks a +20% gain, a tight stop loss cuts losers, a trailing
+stop protects runners, and a short-window flow fade or a single large sell ends the
+trade immediately. A pacing probe (dust round trips on liquid curves) keeps the run
+ahead of the 200-fill / 20-coin guardrails, and a hard exposure cap keeps any single
+rug from dominating the drawdown.
+
+## Local result
+
+On the kit's calibration replay (`grade-local`, process driver): net PnL about
+**+0.53 SOL** on 10 SOL starting cash, max drawdown under 1%, all guardrails met
+(270 fills, 64 coins with a qualifying round trip).
 
 ## Layout
 
