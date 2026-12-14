@@ -1,8 +1,8 @@
 # Survived-Organic Breakout & Confirmed-Winner Pyramid Runner
 
-[![Make.fun Bounty](https://img.shields.io/badge/Make.fun-Pump.fun%20Paper%20Sprint-blue)](https://make.fun/bounty/u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Node%2022-3178C6)](https://github.com/duyplus2022/pumpfun-6h-sharpest-trader-67e30dbe)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/duyplus2022/pumpfun-6h-sharpest-trader-67e30dbe/blob/main/LICENSE)
+[![make.fun · u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe](https://make.fun/badge/u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe.svg)](https://make.fun/bounty/u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe)
+[![rank](https://make.fun/badge/u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe/duyplus2022/pumpfun-6h-sharpest-trader-67e30dbe/rank.svg)](https://make.fun/bounty/u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe)
+[![reward](https://make.fun/badge/u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe/duyplus2022/pumpfun-6h-sharpest-trader-67e30dbe/reward.svg)](https://make.fun/bounty/u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe)
 
 A deterministic momentum bot for the Make.fun pump.fun bonding-curve replay
 (`agent-fun/replay/v2`), built for **Pump.fun Paper Sprint: Sharpest 6h Trader Wins**
