@@ -155,6 +155,10 @@ export function createStrategy(p: Params = DEFAULT_PARAMS): Bot {
         pendingBuyTier.delete(f.mint);
         if (f.status === 'filled') {
           distinctTraded.add(f.mint);
+          if (s !== undefined) {
+            if (tier === 'breadth') s.breadthTraded = true;
+            else s.coreTraded = true;
+          }
           const meta = posMeta.get(f.mint);
           if (meta !== undefined) {
             meta.tranches += 1;
