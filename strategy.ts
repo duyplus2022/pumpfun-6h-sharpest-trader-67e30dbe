@@ -3,10 +3,10 @@
 // Three sleeves over the pump.fun replay:
 //  - Core: coins that survived their first minutes with broad organic buying
 //    (many unique buyers, real SOL depth, price near its high, accelerating
-//    30-slot net flow) get a scout position capped at 0.28 SOL.
-//  - Pyramid: a core position that proves itself (+10%, then +25% vs the
+//    30-slot net flow) get a scout position capped at 0.42 SOL.
+//  - Pyramid: a core position that proves itself (+5%, then +15% vs the
 //    first tranche's entry price, still near the high, flow confirming) adds
-//    up to two tranches of at most 0.45 SOL; a reversal to -8% after adding
+//    up to two tranches of at most 0.65 SOL; a reversal to -8% after adding
 //    exits the whole position.
 //  - Breadth: minimum-size 0.011 SOL entries paced against a per-6h distinct
 //    coin target, always leaving one position slot free for Core.
@@ -20,8 +20,8 @@ import type { Batch, Bot, BotState, OrderInput, Pubkey } from './vendor/makefun-
 
 const MIN_ROUND_TRIP = 11_000_000n; // 0.011 SOL, above the 0.01 guardrail floor
 const BREADTH_STAKE = 11_000_000n;
-const MAX_CORE_STAKE = 280_000_000n; // 0.28 SOL
-const MAX_ADDON_STAKE = 450_000_000n; // 0.45 SOL
+const MAX_CORE_STAKE = 420_000_000n; // 0.42 SOL
+const MAX_ADDON_STAKE = 650_000_000n; // 0.65 SOL
 const MAX_TRANCHES = 3;
 const WINDOW_SLOTS = 30;
 const QUARTER_SLOTS = 100_000;
@@ -313,7 +313,7 @@ export function createStrategy(p: Params = DEFAULT_PARAMS): Bot {
           batch.slot - meta.lastAddSlot >= 10
         ) {
           const pnlRatio = meta.entryPrice > 0 ? curPrice / meta.entryPrice - 1 : 0;
-          const need = meta.tranches === 1 ? 0.1 : 0.25;
+          const need = meta.tranches === 1 ? 0.05 : 0.15;
           const flow = flowOf(s, batch.slot);
           if (
             pnlRatio >= need &&
